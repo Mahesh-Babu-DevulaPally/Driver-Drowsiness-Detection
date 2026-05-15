@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Driver Monitoring System</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+
+            /* Background Image */
+            background-image: url("{{ url_for('static', filename='ford-raptor-steering-wheel-lgwrntjb6zs5jgf5.jpg') }}"); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            /* Center Content */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .container {
+            background: rgba(0,0,0,0.5);
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Driver Drowsiness Detection</h1>
+
+        <button onclick="startDetection()">Start</button>
+        <button onclick="stopDetection()">Stop</button>
+
+        <p id="msg"></p>
+
+    </div>
+
+    <script>
+
+        function startDetection() {
+            fetch('/start')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("msg").innerText = data;
+                });
+        }
+
+        function stopDetection() {
+            fetch('/stop')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("msg").innerText = data;
+                });
+        }
+
+    </script>
+
+</body>
+</html>

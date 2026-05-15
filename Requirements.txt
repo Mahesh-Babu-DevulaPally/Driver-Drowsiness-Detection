@@ -1,0 +1,6 @@
+Requirements
+Python 3.x
+Flask
+OpenCV
+MediaPipe
+NumPy

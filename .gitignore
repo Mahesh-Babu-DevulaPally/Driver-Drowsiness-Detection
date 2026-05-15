@@ -1,0 +1,41 @@
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+env/
+
+# VS Code settings
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Media / temporary files
+*.log
+*.tmp
+
+# Build files
+build/
+dist/
+
+# Flask cache
+instance/
+.webassets-cache
+
+# Pytest cache
+.pytest_cache/
+
+# Uploaded or generated files
+uploads/
+output/
